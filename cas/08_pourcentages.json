@@ -1,0 +1,7 @@
+{
+  "piege": "Pourcentages avec ou sans espace avant le signe",
+  "attendu": {
+    "Region": ["Nord", "Sud", "Est"],
+    "Taux": [12.5, 100.0, 7.0]
+  }
+}

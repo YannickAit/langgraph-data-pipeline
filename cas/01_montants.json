@@ -1,0 +1,7 @@
+{
+  "piege": "Montants à la française : espaces, virgule, symbole euro",
+  "attendu": {
+    "Facture": ["F-001", "F-002", "F-003"],
+    "Montant": [1234.5, 89.9, 12000.0]
+  }
+}

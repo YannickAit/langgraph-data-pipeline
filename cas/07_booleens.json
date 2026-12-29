@@ -1,0 +1,8 @@
+{
+  "piege": "Deux façons de noter vrai ou faux",
+  "attendu": {
+    "Compte": ["alice", "bruno", "chloe"],
+    "Actif": [true, false, true],
+    "Newsletter": [true, false, false]
+  }
+}

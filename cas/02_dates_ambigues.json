@@ -1,0 +1,7 @@
+{
+  "piege": "03/04/2025 est le 3 avril : seul 25/04/2025 permet de le savoir",
+  "attendu": {
+    "Commande": ["A1", "A2", "A3"],
+    "Livraison": ["2025-04-03", "2025-04-25", "2025-12-01"]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "piege": "Cinq façons différentes de dire \"pas de donnée\"",
+  "attendu": {
+    "Capteur": ["S1", "S2", "S3", "S4", "S5", "S6", "S7"],
+    "Temperature": [21.5, null, null, -3.2, null, null, null]
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "piege": "kg et lb dans la même colonne : le pipeline doit refuser, pas perdre la valeur",
+  "attendu": null
+}

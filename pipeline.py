@@ -216,6 +216,14 @@ def creer_app(llm):
 
 # ---------- Lancement ----------
 
+def creer_llm():
+    if not os.getenv("GEMINI_API_KEY"):
+        sys.exit("Clé absente : copie .env.example en .env et mets-y ta clé Gemini.")
+    from langchain_google_genai import ChatGoogleGenerativeAI
+    return ChatGoogleGenerativeAI(
+        model=MODELE, api_key=os.environ["GEMINI_API_KEY"], max_retries=2)
+
+
 def main():
     if len(sys.argv) != 2:
         sys.exit("Utilisation : python pipeline.py patients.csv")
@@ -223,12 +231,7 @@ def main():
     if not Path(chemin).is_file():
         sys.exit(f"Fichier introuvable : {chemin}")
 
-    if not os.getenv("GEMINI_API_KEY"):
-        sys.exit("Clé absente : copie .env.example en .env et mets-y ta clé Gemini.")
-
-    from langchain_google_genai import ChatGoogleGenerativeAI
-    app = creer_app(ChatGoogleGenerativeAI(
-        model=MODELE, api_key=os.environ["GEMINI_API_KEY"], max_retries=2))
+    app = creer_app(creer_llm())
     config = {"configurable": {"thread_id": "1"}}
 
     def derouler(entree):

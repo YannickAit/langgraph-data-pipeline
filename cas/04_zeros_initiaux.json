@@ -1,0 +1,8 @@
+{
+  "piege": "Codes postaux et téléphones : des nombres qui doivent rester du texte",
+  "attendu": {
+    "Ville": ["Bourg-en-Bresse", "Nice", "Paris"],
+    "Code postal": ["01000", "06200", "75011"],
+    "Telephone": ["0412345678", "0498765432", "0123456789"]
+  }
+}

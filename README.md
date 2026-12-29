@@ -29,6 +29,11 @@ La clé se crée gratuitement sur [aistudio.google.com/apikey](https://aistudio.
 Le résultat est écrit dans `resultat.db` (SQLite). Pour PostgreSQL, ajouter dans `.env` :
 `DATABASE_URL=postgresql+psycopg://utilisateur:motdepasse@localhost/ma_base`
 
+## Évaluation
+
+`python evaluer.py` lance le pipeline sur les 10 CSV piégés du dossier `cas/`, compare chaque
+résultat à la réponse attendue et écrit le score dans `resultats.md`. Un des cas doit être refusé.
+
 ## Tests
 
 `python -m pytest` : aucune clé nécessaire, l'IA est remplacée par un faux modèle.
