@@ -105,6 +105,10 @@ def appliquer(df: pd.DataFrame, plan: Plan) -> tuple[pd.DataFrame, list[str]]:
             erreurs.append(f"Le nom cible '{nom}' n'est pas en snake_case sans accent.")
     if len(set(cibles)) != len(cibles):
         erreurs.append("Deux colonnes ont le même nom cible.")
+    for col in plan.colonnes:
+        unite = re.sub(r"[^a-z0-9]", "", col.suffixe.lower())
+        if unite and not col.cible.endswith("_" + unite):
+            erreurs.append(f"L'unité '{col.suffixe}' est perdue : '{col.cible}' doit finir par '_{unite}'.")
     if erreurs:
         return pd.DataFrame(), erreurs
 

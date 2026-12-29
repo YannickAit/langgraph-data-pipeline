@@ -70,3 +70,9 @@ def test_abandonne_apres_trois_essais(base):
     app = creer_app(FauxModele([plan(suffixe="")] * 3))
     fin = app.invoke({"chemin": "patients.csv"}, CONFIG)
     assert fin["essais"] == 3 and "Échec" in fin["resultat"]
+
+def test_unite_perdue_est_une_erreur():
+    p = plan()
+    p.colonnes[2].cible = "poids"  # il manque _kg
+    _, erreurs = pipeline.appliquer(pipeline.lire("patients.csv"), p)
+    assert any("kg" in e for e in erreurs)
