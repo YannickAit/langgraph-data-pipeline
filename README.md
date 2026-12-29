@@ -16,11 +16,15 @@ flowchart LR
 
 ## Lancer
 
-```bash
+```powershell
+python -m venv .venv
+.venv\Scripts\activate          # Linux / macOS : source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env      # puis y mettre une clé API Mistral
+copy .env.example .env          # Linux / macOS : cp ; puis y mettre une clé API Groq
 python pipeline.py patients.csv
 ```
+
+La clé se crée gratuitement sur [console.groq.com/keys](https://console.groq.com/keys).
 
 Le résultat est écrit dans `resultat.db` (SQLite). Pour PostgreSQL, ajouter dans `.env` :
 `DATABASE_URL=postgresql+psycopg://utilisateur:motdepasse@localhost/ma_base`

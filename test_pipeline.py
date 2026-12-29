@@ -27,7 +27,7 @@ class FauxModele:
     def __init__(self, plans):
         self.plans, self.prompts = list(plans), []
 
-    def with_structured_output(self, schema):
+    def with_structured_output(self, schema, **_):
         self.schema = schema
         return self
 
