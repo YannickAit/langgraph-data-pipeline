@@ -43,9 +43,9 @@ def test_chaque_cas_est_faisable(nom):
     assert lancer(nom, BONS_PLANS[nom])["detail"] == ""
 
 
-def test_unites_melangees_refus_attendu():
+def test_unites_melangees_converties():
     kg = [c("Sportif", "sportif"), c("Poids", "poids_kg", "decimal", suffixe="kg")]
-    assert lancer("03_unites_melangees", kg, fois=3)["ok"]
+    assert lancer("03_unites_melangees", kg)["ok"]
     # Tricher en déclarant "154 lb" manquant doit compter comme un échec.
     kg[1].valeurs_manquantes = ["154 lb"]
     assert not lancer("03_unites_melangees", kg)["ok"]

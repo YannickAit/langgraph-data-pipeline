@@ -21,6 +21,7 @@ load_dotenv()  # lit la clé API dans le fichier .env (jamais envoyé sur GitHub
 MODELE = os.getenv("MODELE", "gemini-3.5-flash-lite")
 BASE = os.getenv("DATABASE_URL", "sqlite:///resultat.db")
 MAX_ESSAIS = 3
+CONVERSIONS = {("lb", "kg"): 0.45359237}  
 
 
 # ---------- Ce que l'IA a le droit de répondre ----------
@@ -35,7 +36,8 @@ class Colonne(BaseModel):
     type: Literal["texte", "entier", "decimal", "date", "booleen"]
     formats_date: list[str] = Field(
         default=[], description="Si type=date : tous les formats présents, ex. %d/%m/%Y et %Y-%m-%d")
-    suffixe: str = Field(default="", description="Unité à retirer en fin de valeur, ex. kg")
+    suffixe: str = Field(default="", description="Unité à retirer en fin de valeur, ex. kg. " 
+                         "Si la colonne mélange kg et lb, mettre kg : le code convertit les lb")
     valeurs_manquantes: list[str] = Field(
         default=[], description="Textes signifiant 'pas de donnée', ex. N/A, inconnu")
 
@@ -69,6 +71,10 @@ def convertir(valeur: str, col: Colonne):
     """Convertit une valeur. Lève ValueError si le plan ne permet pas de la comprendre."""
     if valeur == "" or valeur.lower() in {v.strip().lower() for v in col.valeurs_manquantes}:
         return None
+    for (trouvee, voulue), facteur in CONVERSIONS.items():
+        if col.type == "decimal" and col.suffixe.strip() == voulue and valeur.endswith(trouvee):
+            nombre = valeur.removesuffix(trouvee).strip().replace(",", ".")
+            return round(float(nombre) * facteur, 2)
     if col.suffixe:
         valeur = valeur.removesuffix(col.suffixe.strip()).strip()
     if col.type == "texte":

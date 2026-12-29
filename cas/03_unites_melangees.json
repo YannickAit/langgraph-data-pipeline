@@ -1,4 +1,7 @@
 {
-  "piege": "kg et lb dans la même colonne : le pipeline doit refuser, pas perdre la valeur",
-  "attendu": null
+  "piege": "kg et lb dans la même colonne : les lb doivent être converties en kg",
+  "attendu": {
+    "Sportif": ["Nora", "Liam", "Jade"],
+    "Poids": [70.0, 69.85, 82.0]
+  }
 }
