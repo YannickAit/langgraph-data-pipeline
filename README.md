@@ -20,11 +20,11 @@ flowchart LR
 python -m venv .venv
 .venv\Scripts\activate          # Linux / macOS : source .venv/bin/activate
 pip install -r requirements.txt
-copy .env.example .env          # Linux / macOS : cp ; puis y mettre une clé API Groq
+copy .env.example .env          # Linux / macOS : cp ; puis y mettre une clé API Gemini
 python pipeline.py patients.csv
 ```
 
-La clé se crée gratuitement sur [console.groq.com/keys](https://console.groq.com/keys).
+La clé se crée gratuitement sur [aistudio.google.com/apikey](https://aistudio.google.com/apikey).
 
 Le résultat est écrit dans `resultat.db` (SQLite). Pour PostgreSQL, ajouter dans `.env` :
 `DATABASE_URL=postgresql+psycopg://utilisateur:motdepasse@localhost/ma_base`

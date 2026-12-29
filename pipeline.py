@@ -18,7 +18,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import create_engine
 
 load_dotenv()  # lit la clé API dans le fichier .env (jamais envoyé sur GitHub)
-MODELE = os.getenv("MODELE", "openai/gpt-oss-120b")
+MODELE = os.getenv("MODELE", "gemini-3.5-flash-lite")
 BASE = os.getenv("DATABASE_URL", "sqlite:///resultat.db")
 MAX_ESSAIS = 3
 
@@ -128,6 +128,16 @@ def appliquer(df: pd.DataFrame, plan: Plan) -> tuple[pd.DataFrame, list[str]]:
 
 # ---------- Le graphe ----------
 
+def code_http(erreur: BaseException | None):
+    """Code HTTP d'une erreur d'API, même enveloppée dans une autre exception."""
+    while erreur is not None:
+        code = getattr(erreur, "status_code", None) or getattr(erreur, "code", None)
+        if isinstance(code, int):
+            return code
+        erreur = erreur.__cause__
+    return None
+
+
 def creer_app(llm):
     def profiler(etat: Etat):
         df = lire(etat["chemin"])
@@ -184,10 +194,9 @@ def creer_app(llm):
     for noeud in (profiler, verifier, charger, abandon):
         g.add_node(noeud.__name__, noeud)
     # L'API peut être saturée ou répondre hors format : on retente avant d'échouer.
-    # Inutile en revanche si la clé ou le compte est refusé.
-    reessayer = RetryPolicy(
-        max_attempts=3, initial_interval=2,
-        retry_on=lambda e: getattr(e, "status_code", None) not in (401, 402, 403))
+    # Inutile en revanche si la clé, le compte ou le modèle est refusé.
+    reessayer = RetryPolicy(max_attempts=3, initial_interval=2,
+                            retry_on=lambda e: code_http(e) not in (400, 401, 402, 403, 404))
     g.add_node("agent_analyse", agent_analyse, retry_policy=reessayer)
     g.add_node("agent_nettoyage", agent_nettoyage, retry_policy=reessayer)
     g.add_node("validation", validation, destinations=("charger", "abandon"))
@@ -210,11 +219,12 @@ def main():
     if not Path(chemin).is_file():
         sys.exit(f"Fichier introuvable : {chemin}")
 
-    if not os.getenv("GROQ_API_KEY"):
-        sys.exit("Clé absente : copie .env.example en .env et mets-y ta clé Groq.")
+    if not os.getenv("GEMINI_API_KEY"):
+        sys.exit("Clé absente : copie .env.example en .env et mets-y ta clé Gemini.")
 
-    from langchain_groq import ChatGroq
-    app = creer_app(ChatGroq(model=MODELE, temperature=0))
+    from langchain_google_genai import ChatGoogleGenerativeAI
+    app = creer_app(ChatGoogleGenerativeAI(
+        model=MODELE, api_key=os.environ["GEMINI_API_KEY"], max_retries=2))
     config = {"configurable": {"thread_id": "1"}}
 
     def derouler(entree):
@@ -246,8 +256,9 @@ def main():
 
 
 if __name__ == "__main__":
-    from groq import APIError
     try:
         main()
-    except APIError as e:  # message court au lieu de 100 lignes de traceback
-        sys.exit(f"\nL'API Groq a refusé la demande : {e}")
+    except Exception as e:
+        if code_http(e) is None:
+            raise  # un vrai bug : on garde le détail complet
+        sys.exit(f"\nL'API Gemini a refusé la demande (code {code_http(e)}) : {e}")
