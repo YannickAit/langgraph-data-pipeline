@@ -76,3 +76,10 @@ def test_unite_perdue_est_une_erreur():
     p.colonnes[2].cible = "poids"  # il manque _kg
     _, erreurs = pipeline.appliquer(pipeline.lire("patients.csv"), p)
     assert any("kg" in e for e in erreurs)
+
+
+def test_vraie_donnee_declaree_manquante():
+    p = plan()
+    p.colonnes[2].valeurs_manquantes = ["inconnu", "81 kg"]
+    _, erreurs = pipeline.appliquer(pipeline.lire("patients.csv"), p)
+    assert len(erreurs) == 1 and "81 kg" in erreurs[0]

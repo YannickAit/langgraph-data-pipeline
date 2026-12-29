@@ -115,6 +115,9 @@ def appliquer(df: pd.DataFrame, plan: Plan) -> tuple[pd.DataFrame, list[str]]:
         unite = re.sub(r"[^a-z0-9]", "", col.suffixe.lower())
         if unite and not col.cible.endswith("_" + unite):
             erreurs.append(f"L'unité '{col.suffixe}' est perdue : '{col.cible}' doit finir par '_{unite}'.")
+        for valeur in col.valeurs_manquantes:
+            if re.search(r"\d", valeur):
+                erreurs.append(f"'{valeur}' contient un chiffre : c'est une vraie donnée, pas une valeur manquante.")
     if erreurs:
         return pd.DataFrame(), erreurs
 
