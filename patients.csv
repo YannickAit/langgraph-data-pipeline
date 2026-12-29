@@ -1,0 +1,7 @@
+Nom Patient;Date naissance;Poids;Taille cm;Fumeur;Visites
+ Martin Alice ;12/03/1985;62,5 kg;168;oui;4
+Durand Paul;1990-07-21;81 kg;180;non;2
+Petit Lea;05/11/1978;inconnu;159;Non;7
+Durand Paul;1990-07-21;81 kg;180;non;2
+Moreau Hugo;30/01/2001;74,2 kg;N/A;OUI;1
+Bernard Ines;;58 kg;171;non;3
